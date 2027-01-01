@@ -20,20 +20,31 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Decode Keystore
-      run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+    - name: Decode Keystore and Properties
+      run: |
+        echo "${{ secrets.KEYSTORE_FILE }}" | base64 -d > app/release.keystore
+        echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" > keystore.properties
+        echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
+        echo "keyAlias=release" >> keystore.properties
+        echo "storeFile=release.keystore" >> keystore.properties
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build Release AAB with Gradle
+    - name: Build Release AAB and APK with Gradle
       env:
         KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-      run: ./gradlew bundleRelease
+      run: ./gradlew bundleRelease assembleRelease
 
     - name: Upload Release AAB
       uses: actions/upload-artifact@v4
       with:
         name: release-aab
         path: app/build/outputs/bundle/release/app-release.aab
+
+    - name: Upload Release APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-apk
+        path: app/build/outputs/apk/release/app-release.apk
