@@ -22,11 +22,11 @@ jobs:
 
     - name: Decode Keystore and Properties
       run: |
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/my-upload-key.jks
         echo "storePassword=${{ secrets.STORE_PASSWORD }}" > keystore.properties
         echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
         echo "keyAlias=release" >> keystore.properties
-        echo "storeFile=release.keystore" >> keystore.properties
+        echo "storeFile=my-upload-key.jks" >> keystore.properties
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
