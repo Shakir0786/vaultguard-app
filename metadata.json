@@ -1,0 +1,6 @@
+{
+  "name": "VaultGuard",
+  "description": "100% offline, privacy-first password manager using Android Keystore AES/GCM encryption, Room local storage, and biometric/screen-lock authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
