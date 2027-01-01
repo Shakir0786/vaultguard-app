@@ -98,6 +98,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -227,6 +228,7 @@ fun VaultHomeScreen(
                             Text(
                                 text = stringResource(R.string.app_name),
                                 style = MaterialTheme.typography.titleLarge.copy(
+                                    fontFamily = FontFamily.SansSerif,
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = MaterialTheme.colorScheme.onSurface
@@ -417,12 +419,7 @@ fun VaultHomeScreen(
                                 note = note,
                                 onCardClick = { onNoteClick(note) },
                                 onCopyNote = {
-                                    val fullText = if (note.title.isNotBlank()) {
-                                        "${note.title}\n${note.content}"
-                                    } else {
-                                        note.content
-                                    }
-                                    copyToClipboard(context, note.title, fullText, true)
+                                    copyToClipboard(context, note.title, note.content, true)
                                     showCopySnackbar(copiedNoteMsg)
                                 }
                             )
@@ -609,6 +606,7 @@ fun VaultHomeScreen(
                         Text(
                             text = selectedNote.title,
                             style = MaterialTheme.typography.titleLarge.copy(
+                                fontFamily = FontFamily.SansSerif,
                                 fontWeight = FontWeight.Bold
                             ),
                             color = MaterialTheme.colorScheme.onSurface
@@ -658,20 +656,21 @@ fun VaultHomeScreen(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedButton(
                         onClick = {
                             copyToClipboard(
                                 context,
                                 selectedNote.title,
-                                "${selectedNote.title}\n${selectedNote.content}",
+                                selectedNote.content,
                                 true
                             )
                             onDismissNoteActions()
                             showCopySnackbar(copiedNoteMsg)
                         },
                         shape = RoundedCornerShape(14.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 50.dp)
@@ -679,15 +678,21 @@ fun VaultHomeScreen(
                         Icon(
                             imageVector = VaultIcons.Outlined.ContentCopy,
                             contentDescription = null,
-                            modifier = Modifier.size(17.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.copy))
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = stringResource(R.string.copy),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
 
                     Button(
                         onClick = { onEditNoteClick(selectedNote) },
                         shape = RoundedCornerShape(14.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 50.dp)
@@ -696,10 +701,15 @@ fun VaultHomeScreen(
                         Icon(
                             imageVector = Icons.Outlined.Edit,
                             contentDescription = null,
-                            modifier = Modifier.size(17.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.edit))
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = stringResource(R.string.edit),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
 
                     OutlinedButton(
@@ -709,6 +719,7 @@ fun VaultHomeScreen(
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = MaterialTheme.colorScheme.error
                         ),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 50.dp)
@@ -717,10 +728,15 @@ fun VaultHomeScreen(
                         Icon(
                             imageVector = VaultIcons.Outlined.DeleteOutline,
                             contentDescription = null,
-                            modifier = Modifier.size(17.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.delete))
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = stringResource(R.string.delete),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
@@ -1243,6 +1259,7 @@ private fun NotebookCard(
                     Text(
                         text = note.title,
                         style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = FontFamily.SansSerif,
                             fontWeight = FontWeight.Bold,
                             fontSize = 17.sp
                         ),
