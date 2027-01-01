@@ -22,8 +22,8 @@ jobs:
 
     - name: Decode Keystore and Properties
       run: |
-        echo "${{ secrets.KEYSTORE_FILE }}" | base64 -d > app/release.keystore
-        echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" > keystore.properties
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+        echo "storePassword=${{ secrets.STORE_PASSWORD }}" > keystore.properties
         echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
         echo "keyAlias=release" >> keystore.properties
         echo "storeFile=release.keystore" >> keystore.properties
@@ -33,7 +33,7 @@ jobs:
 
     - name: Build Release AAB and APK with Gradle
       env:
-        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEYSTORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: ./gradlew bundleRelease assembleRelease
 
