@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -68,9 +66,9 @@ fun ExportBackupPassphraseDialog(
                         IconButton(onClick = { showPassphrase = !showPassphrase }) {
                             Icon(
                                 imageVector = if (showPassphrase) {
-                                    Icons.Outlined.VisibilityOff
+                                    VaultIcons.Outlined.VisibilityOff
                                 } else {
-                                    Icons.Outlined.Visibility
+                                    VaultIcons.Outlined.Visibility
                                 },
                                 contentDescription = stringResource(R.string.toggle_password_cd)
                             )
@@ -170,9 +168,9 @@ fun ImportBackupPassphraseDialog(
                         IconButton(onClick = { showPassphrase = !showPassphrase }) {
                             Icon(
                                 imageVector = if (showPassphrase) {
-                                    Icons.Outlined.VisibilityOff
+                                    VaultIcons.Outlined.VisibilityOff
                                 } else {
-                                    Icons.Outlined.Visibility
+                                    VaultIcons.Outlined.Visibility
                                 },
                                 contentDescription = stringResource(R.string.toggle_password_cd)
                             )

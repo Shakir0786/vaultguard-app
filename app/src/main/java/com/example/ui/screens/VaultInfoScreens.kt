@@ -24,16 +24,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material.icons.rounded.VerifiedUser
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -82,17 +75,17 @@ fun VaultInfoScreen(
         VaultInfoPage.HOW_TO_USE -> InfoPageSpec(
             headerTitleRes = R.string.guide_header_title,
             headerSubtitleRes = R.string.guide_header_subtitle,
-            headerIcon = Icons.AutoMirrored.Outlined.HelpOutline,
+            headerIcon = VaultIcons.AutoMirrored.Outlined.HelpOutline,
             cards = listOf(
                 InfoGuideCardData(
                     titleRes = R.string.guide_step1_title,
                     bodyRes = R.string.guide_step1_body,
-                    icon = Icons.Outlined.AddCircleOutline
+                    icon = VaultIcons.Outlined.AddCircleOutline
                 ),
                 InfoGuideCardData(
                     titleRes = R.string.guide_step2_title,
                     bodyRes = R.string.guide_step2_body,
-                    icon = Icons.Outlined.Visibility
+                    icon = VaultIcons.Outlined.Visibility
                 ),
                 InfoGuideCardData(
                     titleRes = R.string.guide_step3_title,
@@ -102,12 +95,12 @@ fun VaultInfoScreen(
                 InfoGuideCardData(
                     titleRes = R.string.guide_step4_title,
                     bodyRes = R.string.guide_step4_body,
-                    icon = Icons.Outlined.EditNote
+                    icon = VaultIcons.Outlined.EditNote
                 ),
                 InfoGuideCardData(
                     titleRes = R.string.guide_step5_title,
                     bodyRes = R.string.guide_step5_body,
-                    icon = Icons.Outlined.WarningAmber,
+                    icon = VaultIcons.Outlined.WarningAmber,
                     isWarning = true
                 )
             )
@@ -116,7 +109,7 @@ fun VaultInfoScreen(
         VaultInfoPage.PRIVACY_POLICY -> InfoPageSpec(
             headerTitleRes = R.string.privacy_header_title,
             headerSubtitleRes = R.string.last_updated_jan_2027,
-            headerIcon = Icons.Outlined.PrivacyTip,
+            headerIcon = VaultIcons.Outlined.PrivacyTip,
             cards = listOf(
                 InfoGuideCardData(R.string.privacy_s1_title, R.string.privacy_s1_body),
                 InfoGuideCardData(R.string.privacy_s2_title, R.string.privacy_s2_body),
@@ -130,7 +123,7 @@ fun VaultInfoScreen(
         VaultInfoPage.TERMS_AND_CONDITIONS -> InfoPageSpec(
             headerTitleRes = R.string.terms_header_title,
             headerSubtitleRes = R.string.last_updated_jan_2027,
-            headerIcon = Icons.Outlined.Gavel,
+            headerIcon = VaultIcons.Outlined.Gavel,
             cards = listOf(
                 InfoGuideCardData(R.string.terms_s1_title, R.string.terms_s1_body),
                 InfoGuideCardData(R.string.terms_s2_title, R.string.terms_s2_body),
@@ -262,7 +255,7 @@ fun VaultInfoScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.VerifiedUser,
+                            imageVector = VaultIcons.Rounded.VerifiedUser,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp)

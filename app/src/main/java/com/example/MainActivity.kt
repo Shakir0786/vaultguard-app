@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
@@ -30,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
@@ -40,6 +40,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.local.DataStoreVaultPreferences
 import com.example.data.local.VaultDatabase
@@ -79,6 +80,19 @@ class MainActivity : FragmentActivity() {
         DataStoreVaultPreferences(applicationContext)
     }
 
+    private var appliedLanguageTag: String = ""
+
+    override fun attachBaseContext(newBase: Context) {
+        val savedTag = LocaleHelper.getSavedLanguageTag(newBase)
+        appliedLanguageTag = savedTag
+        super.attachBaseContext(newBase)
+        if (savedTag.isNotBlank()) {
+            applyOverrideConfiguration(LocaleHelper.buildOverrideConfiguration(savedTag))
+        } else {
+            LocaleHelper.applyDefaultLocale("")
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -88,24 +102,40 @@ class MainActivity : FragmentActivity() {
                 factory = VaultViewModelFactory(repository, vaultPreferences)
             )
             val state by vaultViewModel.uiState.collectAsStateWithLifecycle()
-            val baseContext = LocalContext.current
-            val localizedContext = remember(baseContext, state.languageTag) {
-                LocaleHelper.wrapContext(baseContext, state.languageTag)
+            val layoutDirection = remember(appliedLanguageTag) {
+                LocaleHelper.layoutDirectionFor(appliedLanguageTag)
             }
-            val layoutDirection = remember(state.languageTag) {
-                LocaleHelper.layoutDirectionFor(state.languageTag)
+
+            // One-time migration if a language tag existed in DataStore before SharedPreferences sync
+            LaunchedEffect(state.isPrefsLoaded) {
+                if (state.isPrefsLoaded && !LocaleHelper.hasSavedLanguagePreference(this@MainActivity)) {
+                    LocaleHelper.saveLanguageTagSync(this@MainActivity, state.languageTag)
+                    if (state.languageTag != appliedLanguageTag && !isFinishing && !isDestroyed) {
+                        vaultViewModel.suppressAutoLockForSystemPicker(true)
+                        recreate()
+                    }
+                }
             }
 
             CompositionLocalProvider(
-                LocalContext provides localizedContext,
-                LocalConfiguration provides localizedContext.resources.configuration,
-                LocalResources provides localizedContext.resources,
                 LocalLayoutDirection provides layoutDirection
             ) {
                 VaultGuardTheme(darkTheme = state.isDarkTheme) {
                     VaultGuardApp(
                         activity = this,
-                        viewModel = vaultViewModel
+                        viewModel = vaultViewModel,
+                        onSelectLanguage = { tag ->
+                            if (tag != appliedLanguageTag) {
+                                lifecycleScope.launch {
+                                    LocaleHelper.saveLanguageTagSync(this@MainActivity, tag)
+                                    vaultViewModel.persistLanguageTag(tag)
+                                    vaultViewModel.suppressAutoLockForSystemPicker(true)
+                                    if (!isFinishing && !isDestroyed) {
+                                        recreate()
+                                    }
+                                }
+                            }
+                        }
                     )
                 }
             }
@@ -116,7 +146,8 @@ class MainActivity : FragmentActivity() {
 @Composable
 private fun VaultGuardApp(
     activity: FragmentActivity,
-    viewModel: VaultViewModel
+    viewModel: VaultViewModel,
+    onSelectLanguage: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -243,10 +274,10 @@ private fun VaultGuardApp(
 
     val openSecuritySettings: () -> Unit = {
         val intent = Intent(Settings.ACTION_SECURITY_SETTINGS)
-        if (intent.resolveActivity(context.packageManager) != null) {
-            context.startActivity(intent)
+        if (intent.resolveActivity(activity.packageManager) != null) {
+            activity.startActivity(intent)
         } else {
-            context.startActivity(Intent(Settings.ACTION_SETTINGS))
+            activity.startActivity(Intent(Settings.ACTION_SETTINGS))
         }
     }
 
@@ -289,7 +320,9 @@ private fun VaultGuardApp(
                 }
                 Lifecycle.Event.ON_STOP -> {
                     isInForeground = false
-                    viewModel.onAppBackgrounded()
+                    if (!activity.isChangingConfigurations) {
+                        viewModel.onAppBackgrounded()
+                    }
                 }
                 Lifecycle.Event.ON_RESUME -> viewModel.refreshCapability(context)
                 else -> Unit
@@ -347,7 +380,7 @@ private fun VaultGuardApp(
             state = state,
             onSelectTab = viewModel::selectTab,
             onToggleTheme = viewModel::toggleTheme,
-            onSelectLanguage = viewModel::setLanguageTag,
+            onSelectLanguage = onSelectLanguage,
             onToggleAppLock = handleToggleAppLock,
             onSelectAutoLockSeconds = viewModel::setAutoLockSeconds,
             onToggleScreenshotBlock = viewModel::setScreenshotBlockEnabled,

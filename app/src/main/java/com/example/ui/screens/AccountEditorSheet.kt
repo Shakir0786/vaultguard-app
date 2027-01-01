@@ -22,11 +22,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -223,9 +221,9 @@ fun AccountEditorSheet(
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
                                 imageVector = if (showPassword) {
-                                    Icons.Rounded.VisibilityOff
+                                    VaultIcons.Rounded.VisibilityOff
                                 } else {
-                                    Icons.Rounded.Visibility
+                                    VaultIcons.Rounded.Visibility
                                 },
                                 contentDescription = stringResource(R.string.toggle_password_cd)
                             )
@@ -238,7 +236,7 @@ fun AccountEditorSheet(
                             modifier = Modifier.testTag("quick_generate_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
+                                imageVector = VaultIcons.Rounded.AutoAwesome,
                                 contentDescription = stringResource(R.string.generate_password),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -294,7 +292,7 @@ fun AccountEditorSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.AutoAwesome,
+                    imageVector = VaultIcons.Rounded.AutoAwesome,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )

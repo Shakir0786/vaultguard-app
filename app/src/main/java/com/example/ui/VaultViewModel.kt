@@ -358,6 +358,14 @@ class VaultViewModel(
         }
     }
 
+    suspend fun persistLanguageTag(tag: String) {
+        if (preferencesSource != null) {
+            preferencesSource.setLanguageTag(tag)
+        } else {
+            _fallbackPrefs.update { it.copy(languageTag = tag) }
+        }
+    }
+
     fun suppressAutoLockForSystemPicker(suppress: Boolean = true) {
         suppressNextBackgroundLock = suppress
     }

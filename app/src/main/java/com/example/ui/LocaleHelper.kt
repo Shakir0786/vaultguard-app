@@ -2,9 +2,11 @@ package com.example.ui
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.LocaleList
 import android.text.TextUtils
 import android.view.View
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.core.content.edit
 import java.util.Locale
 
 data class AppLanguageOption(
@@ -14,6 +16,10 @@ data class AppLanguageOption(
 )
 
 object LocaleHelper {
+
+    private const val PREFS_NAME = "vaultguard_locale_prefs"
+    private const val KEY_LANGUAGE_TAG = "language_tag"
+    private val systemDefaultLocale: Locale = Locale.getDefault()
 
     val supportedLanguages: List<AppLanguageOption> = listOf(
         AppLanguageOption(tag = "", nativeName = "System Default", englishName = "Follow device language"),
@@ -35,17 +41,60 @@ object LocaleHelper {
         AppLanguageOption(tag = "ur", nativeName = "اردو", englishName = "Urdu")
     )
 
+    fun hasSavedLanguagePreference(context: Context): Boolean {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .contains(KEY_LANGUAGE_TAG)
+    }
+
+    fun getSavedLanguageTag(context: Context): String {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_LANGUAGE_TAG, "")
+            .orEmpty()
+    }
+
+    fun saveLanguageTagSync(context: Context, languageTag: String) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit(commit = true) {
+                putString(KEY_LANGUAGE_TAG, languageTag)
+            }
+    }
+
     fun resolveLocale(languageTag: String): Locale {
-        if (languageTag.isBlank()) return Locale.getDefault()
+        if (languageTag.isBlank()) return systemDefaultLocale
         return Locale.forLanguageTag(languageTag)
     }
 
-    fun wrapContext(base: Context, languageTag: String): Context {
-        if (languageTag.isBlank()) return base
+    fun applyDefaultLocale(languageTag: String): Locale {
         val locale = resolveLocale(languageTag)
-        val config = Configuration(base.resources.configuration)
-        config.setLocale(locale)
-        config.setLayoutDirection(locale)
+        Locale.setDefault(locale)
+        return locale
+    }
+
+    fun buildOverrideConfiguration(languageTag: String): Configuration {
+        val locale = applyDefaultLocale(languageTag)
+        return Configuration().apply {
+            fontScale = 0f
+            setLocale(locale)
+            setLocales(LocaleList(locale))
+            setLayoutDirection(locale)
+        }
+    }
+
+    fun buildLocalizedConfiguration(base: Context, languageTag: String): Configuration {
+        val locale = applyDefaultLocale(languageTag)
+        return Configuration(base.resources.configuration).apply {
+            setLocale(locale)
+            setLocales(LocaleList(locale))
+            setLayoutDirection(locale)
+        }
+    }
+
+    fun wrapContext(base: Context, languageTag: String): Context {
+        if (languageTag.isBlank()) {
+            applyDefaultLocale("")
+            return base
+        }
+        val config = buildLocalizedConfiguration(base, languageTag)
         return base.createConfigurationContext(config)
     }
 

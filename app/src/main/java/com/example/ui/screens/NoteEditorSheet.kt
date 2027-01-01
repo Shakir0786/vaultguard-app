@@ -17,9 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.PushPin
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -146,9 +145,9 @@ fun NoteEditorSheet(
                     leadingIcon = {
                         Icon(
                             imageVector = if (editorState.isPinned) {
-                                Icons.Rounded.PushPin
+                                VaultIcons.Rounded.PushPin
                             } else {
-                                Icons.Outlined.PushPin
+                                VaultIcons.Outlined.PushPin
                             },
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)

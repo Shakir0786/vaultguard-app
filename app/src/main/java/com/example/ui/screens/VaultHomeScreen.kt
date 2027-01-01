@@ -10,6 +10,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,34 +43,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.FileDownload
-import androidx.compose.material.icons.outlined.FileUpload
-import androidx.compose.material.icons.outlined.Gavel
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.VerifiedUser
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -113,7 +95,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -122,7 +103,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.example.R
 import com.example.domain.model.VaultAccount
 import com.example.domain.model.VaultCategory
@@ -259,9 +239,9 @@ fun VaultHomeScreen(
                             ) {
                                 Icon(
                                     imageVector = if (state.isDarkTheme) {
-                                        Icons.Outlined.LightMode
+                                        VaultIcons.Outlined.LightMode
                                     } else {
-                                        Icons.Outlined.DarkMode
+                                        VaultIcons.Outlined.DarkMode
                                     },
                                     contentDescription = stringResource(
                                         if (state.isDarkTheme) {
@@ -271,17 +251,6 @@ fun VaultHomeScreen(
                                         }
                                     ),
                                     tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            IconButton(
-                                onClick = handleLockRequest,
-                                modifier = Modifier.testTag("lock_vault_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.AccountCircle,
-                                    contentDescription = stringResource(R.string.lock_vault_cd),
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(28.dp)
                                 )
                             }
                         },
@@ -519,7 +488,7 @@ fun VaultHomeScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Language,
+                                        imageVector = VaultIcons.Outlined.Language,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
@@ -537,7 +506,7 @@ fun VaultHomeScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Description,
+                                        imageVector = VaultIcons.Outlined.Description,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
@@ -589,7 +558,7 @@ fun VaultHomeScreen(
                             .testTag("sheet_delete_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
+                            imageVector = VaultIcons.Outlined.DeleteOutline,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
@@ -630,7 +599,7 @@ fun VaultHomeScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.EditNote,
+                            imageVector = VaultIcons.Outlined.EditNote,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -656,9 +625,9 @@ fun VaultHomeScreen(
                     ) {
                         Icon(
                             imageVector = if (selectedNote.isPinned) {
-                                Icons.Rounded.PushPin
+                                VaultIcons.Rounded.PushPin
                             } else {
-                                Icons.Outlined.PushPin
+                                VaultIcons.Outlined.PushPin
                             },
                             contentDescription = stringResource(
                                 if (selectedNote.isPinned) R.string.pinned_to_top else R.string.pin_to_top
@@ -708,7 +677,7 @@ fun VaultHomeScreen(
                             .heightIn(min = 50.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = VaultIcons.Outlined.ContentCopy,
                             contentDescription = null,
                             modifier = Modifier.size(17.dp)
                         )
@@ -746,7 +715,7 @@ fun VaultHomeScreen(
                             .testTag("sheet_delete_note_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
+                            imageVector = VaultIcons.Outlined.DeleteOutline,
                             contentDescription = null,
                             modifier = Modifier.size(17.dp)
                         )
@@ -779,7 +748,7 @@ fun VaultHomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.VerifiedUser,
+                        imageVector = VaultIcons.Rounded.VerifiedUser,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -937,7 +906,7 @@ fun VaultHomeScreen(
                                 .testTag("export_backup_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FileUpload,
+                                imageVector = VaultIcons.Outlined.FileUpload,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -956,7 +925,7 @@ fun VaultHomeScreen(
                                 .testTag("import_backup_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FileDownload,
+                                imageVector = VaultIcons.Outlined.FileDownload,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -1017,7 +986,7 @@ fun VaultHomeScreen(
                     "${currentLangOption.nativeName} (${currentLangOption.englishName})"
                 }
                 MenuInfoItem(
-                    icon = Icons.Outlined.Language,
+                    icon = VaultIcons.Outlined.Language,
                     title = stringResource(R.string.menu_language_title),
                     subtitle = currentLangDisplay,
                     testTag = "menu_language_button",
@@ -1037,7 +1006,7 @@ fun VaultHomeScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MenuInfoItem(
-                        icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                        icon = VaultIcons.AutoMirrored.Outlined.HelpOutline,
                         title = stringResource(R.string.info_how_to_use),
                         subtitle = stringResource(R.string.info_how_to_use_sub),
                         testTag = "menu_how_to_use",
@@ -1047,7 +1016,7 @@ fun VaultHomeScreen(
                         }
                     )
                     MenuInfoItem(
-                        icon = Icons.Outlined.PrivacyTip,
+                        icon = VaultIcons.Outlined.PrivacyTip,
                         title = stringResource(R.string.info_privacy_policy),
                         subtitle = stringResource(R.string.info_privacy_policy_sub),
                         testTag = "menu_privacy_policy",
@@ -1057,7 +1026,7 @@ fun VaultHomeScreen(
                         }
                     )
                     MenuInfoItem(
-                        icon = Icons.Outlined.Gavel,
+                        icon = VaultIcons.Outlined.Gavel,
                         title = stringResource(R.string.info_terms),
                         subtitle = stringResource(R.string.info_terms_sub),
                         testTag = "menu_terms_conditions",
@@ -1075,8 +1044,8 @@ fun VaultHomeScreen(
         LanguagePickerSheet(
             selectedTag = state.languageTag,
             onSelectLanguage = { tag ->
-                onSelectLanguage(tag)
                 showLanguageSheet = false
+                onSelectLanguage(tag)
             },
             onDismiss = { showLanguageSheet = false }
         )
@@ -1172,9 +1141,9 @@ private fun VaultTabSwitcher(
                 val selected = tab == activeTab
                 val count = if (tab == VaultTab.PASSWORDS) passwordCount else noteCount
                 val icon = if (tab == VaultTab.PASSWORDS) {
-                    Icons.Outlined.Key
+                    VaultIcons.Outlined.Key
                 } else {
-                    Icons.Outlined.EditNote
+                    VaultIcons.Outlined.EditNote
                 }
                 Surface(
                     onClick = { onSelectTab(tab) },
@@ -1254,7 +1223,7 @@ private fun NotebookCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Description,
+                    imageVector = VaultIcons.Outlined.Description,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp)
@@ -1284,7 +1253,7 @@ private fun NotebookCard(
                     )
                     if (note.isPinned) {
                         Icon(
-                            imageVector = Icons.Rounded.PushPin,
+                            imageVector = VaultIcons.Rounded.PushPin,
                             contentDescription = stringResource(R.string.pinned_to_top),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(15.dp)
@@ -1312,7 +1281,7 @@ private fun NotebookCard(
                 modifier = Modifier.testTag("copy_note_${note.id}")
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.ContentCopy,
+                    imageVector = VaultIcons.Outlined.ContentCopy,
                     contentDescription = stringResource(R.string.copy_note_cd),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp)
@@ -1343,7 +1312,7 @@ private fun EmptyNotebookCard(onAddNoteClick: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.EditNote,
+                    imageVector = VaultIcons.Outlined.EditNote,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(34.dp)
@@ -1406,7 +1375,7 @@ private fun SecurityLockBanner(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (isAppLockEnabled) Icons.Rounded.VerifiedUser else Icons.Outlined.Lock,
+                imageVector = if (isAppLockEnabled) VaultIcons.Rounded.VerifiedUser else Icons.Outlined.Lock,
                 contentDescription = null,
                 tint = if (isAppLockEnabled) {
                     MaterialTheme.colorScheme.primary
@@ -1523,7 +1492,7 @@ private fun PasswordAccountCard(
                         modifier = Modifier.testTag("copy_username_${account.id}")
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = VaultIcons.Outlined.ContentCopy,
                             contentDescription = stringResource(R.string.copy_username_cd),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(17.dp)
@@ -1549,7 +1518,7 @@ private fun PasswordAccountCard(
                             modifier = Modifier.testTag("copy_email_${account.id}")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = VaultIcons.Outlined.ContentCopy,
                                 contentDescription = stringResource(R.string.copy_email_cd),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(17.dp)
@@ -1576,7 +1545,7 @@ private fun PasswordAccountCard(
                             modifier = Modifier.testTag("copy_phone_${account.id}")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = VaultIcons.Outlined.ContentCopy,
                                 contentDescription = stringResource(R.string.copy_phone_cd),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(17.dp)
@@ -1607,9 +1576,9 @@ private fun PasswordAccountCard(
                     ) {
                         Icon(
                             imageVector = if (isPasswordRevealed) {
-                                Icons.Outlined.Visibility
+                                VaultIcons.Outlined.Visibility
                             } else {
-                                Icons.Outlined.VisibilityOff
+                                VaultIcons.Outlined.VisibilityOff
                             },
                             contentDescription = stringResource(R.string.toggle_password_cd),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1621,7 +1590,7 @@ private fun PasswordAccountCard(
                         modifier = Modifier.testTag("copy_password_${account.id}")
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = VaultIcons.Outlined.ContentCopy,
                             contentDescription = stringResource(R.string.copy_password_cd),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(17.dp)
@@ -1908,12 +1877,6 @@ fun PasswordStrengthBadge(strength: PasswordStrength) {
 
 @Composable
 private fun EmptyVaultCard(onAddClick: () -> Unit) {
-    val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_vault_empty_1798800153856)
-    } else {
-        null
-    }
-
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
@@ -1925,11 +1888,9 @@ private fun EmptyVaultCard(onAddClick: () -> Unit) {
             modifier = Modifier.padding(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            AsyncImage(
-                model = R.drawable.img_vault_empty_1798800153856,
+            Image(
+                painter = painterResource(R.drawable.img_vault_empty_1798800153856),
                 contentDescription = stringResource(R.string.empty_vault_title),
-                placeholder = previewPainter,
-                error = previewPainter,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -2123,7 +2084,7 @@ private fun LanguagePickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Language,
+                    imageVector = VaultIcons.Outlined.Language,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -2146,7 +2107,8 @@ private fun LanguagePickerSheet(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 420.dp),
+                    .heightIn(max = 420.dp)
+                    .testTag("language_picker_list"),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(vertical = 4.dp)
             ) {
@@ -2223,7 +2185,7 @@ private fun LanguageOptionRow(
                 imageVector = if (isSelected) {
                     Icons.Rounded.CheckCircle
                 } else {
-                    Icons.Rounded.RadioButtonUnchecked
+                    VaultIcons.Rounded.RadioButtonUnchecked
                 },
                 contentDescription = null,
                 tint = if (isSelected) {

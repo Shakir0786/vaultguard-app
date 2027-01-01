@@ -394,6 +394,73 @@ class VaultGuardTest {
         viewModel.setLanguageTag("")
         assertEquals("", viewModel.uiState.first { it.languageTag == "" }.languageTag)
 
+        // Sync prefs & override config + auto-lock suppression across recreate
+        val appContext = ApplicationProvider.getApplicationContext<Context>()
+        assertFalse(LocaleHelper.hasSavedLanguagePreference(appContext))
+        LocaleHelper.saveLanguageTagSync(appContext, "ar")
+        assertTrue(LocaleHelper.hasSavedLanguagePreference(appContext))
+        assertEquals("ar", LocaleHelper.getSavedLanguageTag(appContext))
+
+        val overrideConfig = LocaleHelper.buildOverrideConfiguration("ar")
+        assertEquals(android.view.View.LAYOUT_DIRECTION_RTL, overrideConfig.layoutDirection)
+        assertEquals(0f, overrideConfig.fontScale, 0.0001f)
+
+        viewModel.setAppLockEnabled(true)
+        viewModel.setAutoLockSeconds(0)
+        viewModel.suppressAutoLockForSystemPicker(true)
+        viewModel.onAppBackgrounded()
+        viewModel.onAppForegrounded()
+        assertTrue(viewModel.uiState.first().isUnlocked)
+
+        LocaleHelper.saveLanguageTagSync(appContext, "")
+        LocaleHelper.applyDefaultLocale("")
+
         collectJob.cancel()
+    }
+
+    @Test
+    fun `all 16 locales resolve all plain and formatted string resources cleanly`() {
+        val baseContext = ApplicationProvider.getApplicationContext<Context>()
+        val formattedIds = setOf(
+            R.string.security_banner_enabled,
+            R.string.delete_confirm_message,
+            R.string.delete_note_confirm_message,
+            R.string.generator_length,
+            R.string.filter_all_count,
+            R.string.saved_date,
+            R.string.updated_date,
+            R.string.menu_vault_summary,
+            R.string.timer_min_format,
+            R.string.timer_sec_format,
+            R.string.backup_restored_msg,
+            R.string.backup_restored_with_skipped_msg
+        )
+        val allStringFields = R.string::class.java.fields.filter { it.type == Int::class.javaPrimitiveType }
+        assertTrue(allStringFields.size > 100)
+
+        LocaleHelper.supportedLanguages.forEach { option ->
+            val ctx = LocaleHelper.wrapContext(baseContext, option.tag)
+            allStringFields.forEach { field ->
+                val resId = field.getInt(null)
+                if (resId !in formattedIds) {
+                    assertTrue(
+                        "Blank string for ${field.name} in ${option.tag}",
+                        ctx.getString(resId).isNotBlank()
+                    )
+                }
+            }
+            assertTrue(ctx.getString(R.string.security_banner_enabled, "1 min").isNotBlank())
+            assertTrue(ctx.getString(R.string.delete_confirm_message, "GitHub").isNotBlank())
+            assertTrue(ctx.getString(R.string.delete_note_confirm_message, "My Note").isNotBlank())
+            assertTrue(ctx.getString(R.string.generator_length, 16).isNotBlank())
+            assertTrue(ctx.getString(R.string.filter_all_count, 5).isNotBlank())
+            assertTrue(ctx.getString(R.string.saved_date, "Jan 1, 2027").isNotBlank())
+            assertTrue(ctx.getString(R.string.updated_date, "Jan 1, 2027").isNotBlank())
+            assertTrue(ctx.getString(R.string.menu_vault_summary, 3, 2).isNotBlank())
+            assertTrue(ctx.getString(R.string.timer_min_format, 5).isNotBlank())
+            assertTrue(ctx.getString(R.string.timer_sec_format, 30).isNotBlank())
+            assertTrue(ctx.getString(R.string.backup_restored_msg, 2, 1).isNotBlank())
+            assertTrue(ctx.getString(R.string.backup_restored_with_skipped_msg, 2, 1, 1).isNotBlank())
+        }
     }
 }

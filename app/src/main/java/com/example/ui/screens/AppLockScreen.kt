@@ -28,11 +28,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.WifiOff
+import com.example.ui.icons.VaultIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -128,7 +126,7 @@ fun AppLockScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.WifiOff,
+                        imageVector = VaultIcons.Rounded.WifiOff,
                         contentDescription = null,
                         tint = LockAccentMint,
                         modifier = Modifier.size(15.dp)
@@ -160,7 +158,7 @@ fun AppLockScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Shield,
+                    imageVector = VaultIcons.Rounded.Shield,
                     contentDescription = null,
                     tint = LockAccentMint.copy(alpha = 0.22f),
                     modifier = Modifier.size(72.dp)
@@ -232,7 +230,7 @@ fun AppLockScreen(
                             .testTag("unlock_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Fingerprint,
+                            imageVector = VaultIcons.Rounded.Fingerprint,
                             contentDescription = null,
                             modifier = Modifier.size(22.dp)
                         )
