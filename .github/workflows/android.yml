@@ -20,20 +20,17 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Decode Keystore and Properties
+    - name: Decode Keystore
       run: |
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
-        echo "storePassword=${{ secrets.STORE_PASSWORD }}" > keystore.properties
-        echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
-        echo "keyAlias=release" >> keystore.properties
-        echo "storeFile=my-upload-key.jks" >> keystore.properties
+        echo "${{ secrets.UPLOAD_KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
     - name: Build Release AAB and APK with Gradle
       env:
-        KEYSTORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+        STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: ./gradlew bundleRelease assembleRelease
 
